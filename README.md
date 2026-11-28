@@ -5,8 +5,8 @@ Multi paradigmás programozási nyelvek gyakorlat, 2026/2027. I. félév.
 | Elérés | Cím |
 |---|---|
 | GitHub-tároló | https://github.com/reaperfan/teremfoglalo |
-| Streamlit-felület | `<KITÖLTENDŐ: https://….streamlit.app>` |
-| Render-backend (API-dokumentáció: `/docs`) | `<KITÖLTENDŐ: https://….onrender.com>` |
+| Streamlit-felület | https://teremfoglalo-svprreqgknusfnbimkicew.streamlit.app/ |
+| Render-backend (API-dokumentáció: `/docs`) | https://teremfoglalo.onrender.com (dokumentáció: https://teremfoglalo.onrender.com/docs) |
 
 > Ingyenes Render-csomag: inaktivitás után a backend leáll, az első kérés ~1 percig tarthat.
 
