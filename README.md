@@ -171,6 +171,8 @@ Karbantartás alatt minden alkalmazási írás **503**-at ad (a felületen hiba�
 | `python -m maintenance status` | aktív példány, folyamatban lévő futás, teljesített kérések |
 | `python -m maintenance backup` / `restore-test` | ugyanazok a mentő/visszaállító műveletek kézi próbához |
 
+A `start.py` is indít egy (csak ellenőrző) ütemezőt. Mivel egyszerre csak egy ütemező futhat (`scheduler.lock`), a `run --auto-replace` előtt a `start.py`-t le kell állítani. Csere után az aktív példány azonosítója a `maintenance_data/state/active.json`-ba kerül, ez felülírja a `.env` `RENDER_POSTGRES_ID` értékét.
+
 **Csere oka** (`decisions.decide_replacement`): elérkezett tervezett időpont (`MAINT_PLANNED_AT`) vagy
 `MAINT_EXPIRY_THRESHOLD_DAYS`-on belüli lejárat (`expiresAt`), UTC-ben összehasonlítva. Kapcsolódási hiba
 vagy üres tábla **nem** ok. A teljesített kérés azonosítója a `history.json`-ba kerül, így nem indít újabb cserét.
@@ -212,6 +214,8 @@ konkrét forrás-azonosítóra, csere- és törlési joggal, lejárati idővel. 
 ### 3.5. A felhős cserepróba eredménye
 
 Sikeres felhős cserepróba 2026-11-28-án: `dpg-dc5ik0h7lnhs73c49vsg-a` → `dpg-dc5j00gu01pc738u9ee0-a`, az időzített ellenőrzés indította, kb. 2,5 perc alatt lefutott. Napló és ellenőrzési táblázat: [`docs/cserepróba.md`](docs/cserepróba.md), a mentés: [`docs/cserepróba_mentés.json`](docs/cserepróba_mentés.json).
+
+**Korlát:** a próba idején a forrásban csak a kezdeti mintaadatok voltak. A kezdeti betöltés után felvett és módosított rekordok mentését a `tests/test_backup_restore.py` igazolja.
 
 ---
 
@@ -269,14 +273,16 @@ A próba a `ci-hibaproba` ágon futott. A Render csak a `main` ágat telepíti, 
   - a kód nagy részének megírása (backend, felület, karbantartó vezérlő), a tesztek és a dokumentáció vázlata;
   - hibakeresés: az első CI-futás azért bukott el, mert az SQLAlchemy 2.1 a `postgresql://` címhez a nem telepített `psycopg` (v3) illesztőt választotta. A javítás: a címek `postgresql+psycopg2://` alakra normalizálása (`backend/config.py`). Ugyanez a hiba a Render-telepítést is elrontotta volna;
   - a `start.py` javítása: Windows alatt a `python3` parancs nem a venv Pythonját indította, ezért a szkript most átvált a projekt `venv`-jére;
-  - a CI piros–zöld próba lebonyolítása (4.1).
+  - a CI piros–zöld próba lebonyolítása (4.1);
+  - a `.env` összeállítása és a felhős cserepróba futtatása, figyelése és dokumentálása (3.5). Ennek során derült ki, hogy a Render PostgreSQL 18-at ad, ezért az új példány verziója és a CI is 18-ra állt át.
 - **Hogyan ellenőriztem:**
   - a teljes tesztcsomag lefutott helyben (SQLite) és a CI-ben (PostgreSQL 18);
   - a backend végpontjait kézzel kipróbáltam, ütköző foglalásra 409 és javaslat jön;
   - a Streamlit-felület helyben és a felhőben is működik: foglalások listája, kihasználtsági diagram;
   - a mentés–visszaállítás parancssoros próbája SQLite-on lefutott;
-  - a telepített backend `/health`, `/rooms` és `/stats/utilization` végpontja is válaszol.
-- **Amit az AI-eszköznek nem adtam át:** Render API-kulcs és karbantartási token. Az első adatbázis kapcsolati címe jelszóval együtt egyszer tévedésből bekerült a beszélgetésbe. Ezt a példányt a karbantartási cserepróba törli, az új példány új jelszót kap.
+  - a telepített backend `/health`, `/rooms` és `/stats/utilization` végpontja is válaszol;
+  - a cserepróba után a backend az új példányból adja vissza az 5 termet és 8 foglalást, és új foglalás is felvehető (azonosító-ütközés nélkül).
+- **Titkok:** a PDF szerint titok AI-eszközbe sem kerülhet. Ezt nem tartottam be teljesen: az első adatbázis kapcsolati címe (jelszóval), a Render API-kulcs és a karbantartási token bekerült a beszélgetésbe a `.env` összeállításakor. Következmények: az az adatbázispéldány a cserepróbával törlődött, az API-kulcsot és a tokent pedig visszavonom és újakra cserélem. A Gitbe, a naplóba és a felületre titok nem került.
 - **Átvett kód:** nincs; a Render API hívásai a hivatalos dokumentáció (https://api-docs.render.com) alapján.
 - **Adatok:** fiktív, saját készítésű mintaadatok (`data/seed.json`).
 - **Választott bővítések:** nincs.
