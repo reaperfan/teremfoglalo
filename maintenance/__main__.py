@@ -23,7 +23,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
-from sqlalchemy import create_engine
+from backend.database import make_engine
 
 from maintenance import backup as backup_ops
 from maintenance.backend_client import BackendClient
@@ -181,12 +181,12 @@ def main(argv: list[str] | None = None) -> int:
                 "completed_requests": sorted(store.completed_requests()),
             }, ensure_ascii=False, indent=2))
         elif args.command == "backup":
-            engine = create_engine(args.database_url)
+            engine = make_engine(args.database_url)
             path = backup_ops.create_backup(engine, args.source_id, settings.backup_dir)
             print(path)
         elif args.command == "restore-test":
             doc = backup_ops.load_backup(args.backup)
-            engine = create_engine(args.target_url)
+            engine = make_engine(args.target_url)
             outcome = backup_ops.restore_backup(doc, engine)
             report = backup_ops.verify_restore(doc, engine)
             print(json.dumps({"outcome": outcome, "ok": report.ok, "problems": report.problems,

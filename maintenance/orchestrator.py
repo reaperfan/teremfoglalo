@@ -29,11 +29,11 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from sqlalchemy import create_engine
+
 from sqlalchemy.engine import Engine
 
 from backend.config import normalize_database_url
-from backend.database import Base
+from backend.database import Base, make_engine
 from maintenance import backup as backup_ops
 from maintenance.backend_client import BackendClient
 from maintenance.config import MaintenanceSettings
@@ -169,7 +169,7 @@ class ReplacementOrchestrator:
     # --- segédek ------------------------------------------------------------------------
     async def _external_engine(self, postgres_id: str) -> Engine:
         info = await self.render.get_connection_info(postgres_id)
-        return create_engine(with_ssl(info["externalConnectionString"]), pool_pre_ping=True)
+        return make_engine(with_ssl(info["externalConnectionString"]))
 
     def _approval(self) -> dict | None:
         return read_json(self.s.approval_file)
@@ -240,7 +240,7 @@ class ReplacementOrchestrator:
 
     async def step_verify_local_restore(self, run: RunState) -> None:
         doc = self._load_backup(run)
-        engine = create_engine(self.s.verify_database_url)
+        engine = make_engine(self.s.verify_database_url)
         try:
             def restore_and_verify() -> backup_ops.VerificationReport:
                 Base.metadata.drop_all(engine)  # a vezérlő saját, elkülönített próbaadatbázisa

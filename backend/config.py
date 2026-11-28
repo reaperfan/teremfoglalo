@@ -12,9 +12,14 @@ load_dotenv()
 
 
 def normalize_database_url(url: str) -> str:
-    """A régi ``postgres://`` sémát SQLAlchemy-kompatibilis alakra hozza."""
-    if url.startswith("postgres://"):
-        return "postgresql://" + url[len("postgres://"):]
+    """PostgreSQL-címeknél kifejezetten a telepített ``psycopg2`` illesztőt választja.
+
+    A Render ``postgres://`` vagy ``postgresql://`` címet ad; az SQLAlchemy 2.1 ez utóbbihoz
+    alapértelmezésben a ``psycopg`` (v3) illesztőt keresné, ami nincs telepítve.
+    """
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg2://" + url[len(prefix):]
     return url
 
 

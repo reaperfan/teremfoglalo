@@ -10,7 +10,7 @@ from sqlalchemy.engine import Engine
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
-from backend.config import get_settings
+from backend.config import get_settings, normalize_database_url
 
 logger = logging.getLogger("backend.database")
 
@@ -21,6 +21,7 @@ class Base(DeclarativeBase):
 
 def make_engine(url: str) -> Engine:
     """Motor létrehozása; SQLite esetén több szálból is használható kapcsolattal."""
+    url = normalize_database_url(url)
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     return create_engine(url, connect_args=connect_args, pool_pre_ping=True)
 
