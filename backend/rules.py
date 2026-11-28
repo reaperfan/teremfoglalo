@@ -90,7 +90,7 @@ def ensure_utc(value: datetime) -> datetime:
 
 def overlaps(a_start: datetime, a_end: datetime, b_start: datetime, b_end: datetime) -> bool:
     """Félig nyitott intervallumok ([start, end)) átfedése."""
-    return ensure_utc(a_start) < ensure_utc(b_end) and ensure_utc(b_start) < ensure_utc(a_end)
+    return ensure_utc(a_start) <= ensure_utc(b_end) and ensure_utc(b_start) <= ensure_utc(a_end)
 
 
 def _is_blocking(candidate: Slot, other: Slot) -> bool:
