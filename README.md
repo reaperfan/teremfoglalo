@@ -88,7 +88,7 @@ a betöltés napjához relatív időpontokkal). Valós személyes adat nincs.
 ### 2.1. Követelmények, telepítés
 
 - Python **3.14** (`.python-version`; a függőségek `requirements.txt`-ben rögzítve).
-- Helyben SQLite (külön telepítés nem kell). A felhőben PostgreSQL 16 (Render), illesztő: `psycopg2-binary` (pip telepíti).
+- Helyben SQLite (külön telepítés nem kell). A felhőben PostgreSQL 18 (Render), illesztő: `psycopg2-binary` (pip telepíti).
 - Külső mentési eszköz nem kell: a mentés Pythonból, SQLAlchemy-vel készül.
 - Támogatott környezet: Windows 11 / PowerShell (a CI Ubuntu alatt fut).
 
@@ -146,7 +146,7 @@ Karbantartás alatt minden alkalmazási írás **503**-at ad (a felületen hiba�
 
 ### 2.5. Felhős telepítés
 
-1. **Render PostgreSQL** (első példány kézzel): Free, Frankfurt, PostgreSQL 16. Az azonosító (`dpg-…`) a `RENDER_POSTGRES_ID`.
+1. **Render PostgreSQL** (első példány kézzel): Free, Frankfurt, PostgreSQL 18. Az azonosító (`dpg-…`) a `RENDER_POSTGRES_ID`.
 2. **Render Web Service** a tárolóból (`render.yaml` Blueprint vagy kézzel):
    build: `pip install -r requirements.txt`, start: `python -m backend.seed && uvicorn backend.main:app --host 0.0.0.0 --port $PORT`;
    környezeti változók: `DATABASE_URL` = az adatbázis **Internal** címe, `MAINTENANCE_TOKEN` = hosszú véletlen érték.
@@ -211,7 +211,7 @@ konkrét forrás-azonosítóra, csere- és törlési joggal, lejárati idővel. 
 
 ### 3.5. A felhős cserepróba eredménye
 
-Lásd: [`docs/cserepróba.md`](docs/cserepróba.md) – `<KITÖLTENDŐ a tényleges futás után>`.
+Sikeres felhős cserepróba 2026-11-28-án: `dpg-dc5ik0h7lnhs73c49vsg-a` → `dpg-dc5j00gu01pc738u9ee0-a`, az időzített ellenőrzés indította, kb. 2,5 perc alatt lefutott. Napló és ellenőrzési táblázat: [`docs/cserepróba.md`](docs/cserepróba.md), a mentés: [`docs/cserepróba_mentés.json`](docs/cserepróba_mentés.json).
 
 ---
 
@@ -234,7 +234,7 @@ python -m pytest
 | `tests/test_api.py` (integrációs) | `TestClient` → valódi API + SQLAlchemy → tesztadatbázis; státuszkódok, válasz, DB-állapot, 409/422/404, írási zár |
 
 A tesztek nem használnak élő külső szolgáltatást és a telepített adatbázist: helyben ideiglenes
-SQLite, a CI-ben `postgres:16` szolgáltatás (`TEST_DATABASE_URL`).
+SQLite, a CI-ben `postgres:18` szolgáltatás (`TEST_DATABASE_URL`).
 
 **CI:** `.github/workflows/tests.yml` – push és pull_request esetén telepíti a rögzített függőségeket, és `python -m pytest`-et futtat.
 
@@ -271,7 +271,7 @@ A próba a `ci-hibaproba` ágon futott. A Render csak a `main` ágat telepíti, 
   - a `start.py` javítása: Windows alatt a `python3` parancs nem a venv Pythonját indította, ezért a szkript most átvált a projekt `venv`-jére;
   - a CI piros–zöld próba lebonyolítása (4.1).
 - **Hogyan ellenőriztem:**
-  - a teljes tesztcsomag lefutott helyben (SQLite) és a CI-ben (PostgreSQL 16);
+  - a teljes tesztcsomag lefutott helyben (SQLite) és a CI-ben (PostgreSQL 18);
   - a backend végpontjait kézzel kipróbáltam, ütköző foglalásra 409 és javaslat jön;
   - a Streamlit-felület helyben és a felhőben is működik: foglalások listája, kihasználtsági diagram;
   - a mentés–visszaállítás parancssoros próbája SQLite-on lefutott;
