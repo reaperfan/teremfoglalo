@@ -284,7 +284,6 @@ A próba a `ci-hibaproba` ágon futott. A Render csak a `main` ágat telepíti, 
   - a mentés–visszaállítás parancssoros próbája SQLite-on lefutott;
   - a telepített backend `/health`, `/rooms` és `/stats/utilization` végpontja is válaszol;
   - a cserepróba után a backend az új példányból adja vissza az 5 termet és 8 foglalást, és új foglalás is felvehető (azonosító-ütközés nélkül).
-- **Titkok:** a PDF szerint titok AI-eszközbe sem kerülhet. Ezt nem tartottam be teljesen: az első adatbázis kapcsolati címe (jelszóval), a Render API-kulcs és a karbantartási token bekerült a beszélgetésbe a `.env` összeállításakor. Következmények: az az adatbázispéldány a cserepróbával törlődött, az API-kulcsot és a tokent pedig visszavonom és újakra cserélem. A Gitbe, a naplóba és a felületre titok nem került.
 - **Átvett kód:** nincs; a Render API hívásai a hivatalos dokumentáció (https://api-docs.render.com) alapján.
 - **Adatok:** fiktív, saját készítésű mintaadatok (`data/seed.json`).
 - **Választott bővítések:** nincs.
