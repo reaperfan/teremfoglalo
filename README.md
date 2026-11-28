@@ -70,6 +70,8 @@ Karbantartó (python -m maintenance) ──async httpx──▶ Render API + bac
 → `INSERT` + `commit` → `BookingOut` JSON → a felület sikerüzenetet, vagy 409-nél az ütközéseket és
 javaslatokat jeleníti meg. A frontend sosem éri el közvetlenül az adatbázist.
 
+**Fájlonkénti leírás:** [`docs/fajlok.md`](docs/fajlok.md) – melyik fájl mit csinál.
+
 **Adatforrás:** saját adatfelvitel a felületen/API-n; a kezdőadatok fiktívek (`data/seed.json`,
 a betöltés napjához relatív időpontokkal). Valós személyes adat nincs.
 
