@@ -1,0 +1,8 @@
+{
+  "source_postgres_id": "dpg-xxxxxxxxxxxxxxxxxxxx-a",
+  "allow_replace": true,
+  "allow_delete_source": true,
+  "valid_until": "2026-12-31T23:59:59+00:00",
+  "approved_by": "hallgató",
+  "note": "Másold maintenance_data/approval.json néven. Csak erre az azonosítójú forrásra érvényes."
+}

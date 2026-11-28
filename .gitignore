@@ -1,0 +1,23 @@
+# virtuális környezet
+venv/
+.venv/
+
+# titkok
+.env
+.streamlit/secrets.toml
+
+.claude/settings.local.json
+
+# helyi adatbázisok
+*.db
+*.sqlite
+
+# karbantartó futási adatai (mentések, állapot, napló) – a megtisztított bizonyítékok a docs/ alatt
+maintenance_data/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/

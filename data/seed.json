@@ -1,0 +1,20 @@
+{
+  "_comment": "Fiktív mintaadatok. A foglalások időpontja a betöltés napjához képest relatív (day_offset nap múlva, UTC idő).",
+  "rooms": [
+    {"name": "A-101", "building": "A épület", "capacity": 30, "has_projector": true},
+    {"name": "A-102", "building": "A épület", "capacity": 12, "has_projector": false},
+    {"name": "B-201", "building": "B épület", "capacity": 80, "has_projector": true},
+    {"name": "B-205", "building": "B épület", "capacity": 20, "has_projector": true},
+    {"name": "C-Labor", "building": "C épület", "capacity": 24, "has_projector": true}
+  ],
+  "bookings": [
+    {"room": "A-101", "title": "Python gyakorlat", "organizer": "Minta Tanár", "attendees": 25, "day_offset": 1, "start": "08:00", "end": "09:30"},
+    {"room": "A-101", "title": "Adatbázisok", "organizer": "Teszt Elek", "attendees": 28, "day_offset": 1, "start": "10:00", "end": "11:30"},
+    {"room": "A-102", "title": "Konzultáció", "organizer": "Minta Tanár", "attendees": 6, "day_offset": 1, "start": "12:00", "end": "13:00"},
+    {"room": "B-201", "title": "Előadás: Hálózatok", "organizer": "Próba Péter", "attendees": 70, "day_offset": 2, "start": "08:00", "end": "10:00"},
+    {"room": "B-205", "title": "Projektmegbeszélés", "organizer": "Kiss Anna", "attendees": 10, "day_offset": 2, "start": "13:00", "end": "14:00"},
+    {"room": "C-Labor", "title": "Labor: Linux", "organizer": "Nagy Béla", "attendees": 20, "day_offset": 3, "start": "09:00", "end": "12:00"},
+    {"room": "C-Labor", "title": "Labor: Python", "organizer": "Nagy Béla", "attendees": 22, "day_offset": 3, "start": "12:00", "end": "14:00"},
+    {"room": "A-101", "title": "Szakdolgozati védés", "organizer": "Teszt Elek", "attendees": 15, "day_offset": 4, "start": "09:00", "end": "12:00"}
+  ]
+}

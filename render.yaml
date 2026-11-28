@@ -1,0 +1,19 @@
+# Render Blueprint – csak a backend webszolgáltatás. Az adatbázispéldányt a karbantartó
+# vezérlő kezeli API-n keresztül (az első példány kézzel is létrehozható).
+services:
+  - type: web
+    name: teremfoglalo-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m backend.seed && uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: MAINTENANCE_TOKEN
+        sync: false
+      - key: LOG_LEVEL
+        value: INFO
