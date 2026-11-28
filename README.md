@@ -240,14 +240,14 @@ SQLite, a CI-ben `postgres:16` szolgáltatás (`TEST_DATABASE_URL`).
 
 ### 4.1. Hibafeltárási eset (CI piros → zöld)
 
-`<KITÖLTENDŐ>` – a `ci-hibapróba` ágon (nincs a Renderhez kötve):
+A próba a `ci-hibaproba` ágon futott. A Render csak a `main` ágat telepíti, így a hibás változat nem került a felhőbe.
 
 | | |
 |---|---|
-| Hibás futás | `<link>` |
-| Javított futás | `<link>` |
-| Tünet | `test_evaluate_booking_cases[…11:00–13:00…]` elbukott: az érintkező foglalást ütközőnek jelölte |
-| Ok | szándékosan `<=` került `<` helyett a `rules.overlaps`-ba (zárt intervallum) |
+| Hibás futás | [run 46181590687](https://github.com/reaperfan/teremfoglalo/actions/runs/46181590687) (commit `e891174`) – 2 failed, 31 passed |
+| Javított futás | [run 46181697277](https://github.com/reaperfan/teremfoglalo/actions/runs/46181697277) (commit `4aeb367`) – 33 passed |
+| Tünet | `test_evaluate_booking_cases[1-start2-end2-10-True-conflict_ids2]` (A-101, 11:00–13:00) elbukott: `assert False is True` – a 10:00–11:00 foglalással érintkező kérést ütközőnek jelölte. `test_invalid_input_and_suggestions` is elbukott: a legkorábbi szabad kezdés `None` lett 11:00 helyett. |
+| Ok | szándékosan `<=` került `<` helyett a `rules.overlaps`-ba, ezzel az intervallum zárt lett, így a közös végpont is átfedésnek számított |
 | Javítás | visszaállítás félig nyitott intervallumra (`<`) |
 | Ellenőrzés | ugyanaz a tesztcsomag zölden fut, a teszt nincs kihagyva |
 
