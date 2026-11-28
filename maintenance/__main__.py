@@ -40,6 +40,8 @@ def setup_logging(settings: MaintenanceSettings) -> None:
     """Konzol- és fájlnapló; a httpx kérésnaplója csak figyelmeztetéstől."""
     log_dir = settings.data_dir / "logs"
     log_dir.mkdir(parents=True, exist_ok=True)
+    if hasattr(sys.stdout, "reconfigure"):  # Windows-konzol: ékezetek és nyilak UTF-8-ban
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     fmt = logging.Formatter("%(asctime)s %(levelname)s [%(name)s] %(message)s")
     root = logging.getLogger()
     root.setLevel(logging.INFO)
