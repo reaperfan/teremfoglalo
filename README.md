@@ -4,7 +4,7 @@ Multi paradigmás programozási nyelvek gyakorlat, 2026/2027. I. félév.
 
 | Elérés | Cím |
 |---|---|
-| GitHub-tároló | `<KITÖLTENDŐ>` |
+| GitHub-tároló | https://github.com/reaperfan/teremfoglalo |
 | Streamlit-felület | `<KITÖLTENDŐ: https://….streamlit.app>` |
 | Render-backend (API-dokumentáció: `/docs`) | `<KITÖLTENDŐ: https://….onrender.com>` |
 
