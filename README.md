@@ -263,7 +263,20 @@ A próba a `ci-hibaproba` ágon futott. A Render csak a `main` ágat telepíti, 
 
 ## 6. Források és AI-használat
 
-- **AI-eszköz:** Claude (Anthropic) a Claude Code felületen – tervezés, kódgenerálás, tesztek és dokumentáció vázlata. Ellenőrzés: a teljes tesztcsomag lefuttatása, a backend és a Streamlit-felület helyi kipróbálása, a kód átolvasása. `<KITÖLTENDŐ: saját módosítások, ellenőrzések>`
+- **AI-eszköz:** Claude (Anthropic), a Claude Code asztali alkalmazásban.
+- **Mire használtam:**
+  - a feladatleírás feldolgozása és a téma, a feldolgozási szabály, valamint a csereútvonal megtervezése;
+  - a kód nagy részének megírása (backend, felület, karbantartó vezérlő), a tesztek és a dokumentáció vázlata;
+  - hibakeresés: az első CI-futás azért bukott el, mert az SQLAlchemy 2.1 a `postgresql://` címhez a nem telepített `psycopg` (v3) illesztőt választotta. A javítás: a címek `postgresql+psycopg2://` alakra normalizálása (`backend/config.py`). Ugyanez a hiba a Render-telepítést is elrontotta volna;
+  - a `start.py` javítása: Windows alatt a `python3` parancs nem a venv Pythonját indította, ezért a szkript most átvált a projekt `venv`-jére;
+  - a CI piros–zöld próba lebonyolítása (4.1).
+- **Hogyan ellenőriztem:**
+  - a teljes tesztcsomag lefutott helyben (SQLite) és a CI-ben (PostgreSQL 16);
+  - a backend végpontjait kézzel kipróbáltam, ütköző foglalásra 409 és javaslat jön;
+  - a Streamlit-felület helyben és a felhőben is működik: foglalások listája, kihasználtsági diagram;
+  - a mentés–visszaállítás parancssoros próbája SQLite-on lefutott;
+  - a telepített backend `/health`, `/rooms` és `/stats/utilization` végpontja is válaszol.
+- **Amit az AI-eszköznek nem adtam át:** Render API-kulcs és karbantartási token. Az első adatbázis kapcsolati címe jelszóval együtt egyszer tévedésből bekerült a beszélgetésbe. Ezt a példányt a karbantartási cserepróba törli, az új példány új jelszót kap.
 - **Átvett kód:** nincs; a Render API hívásai a hivatalos dokumentáció (https://api-docs.render.com) alapján.
 - **Adatok:** fiktív, saját készítésű mintaadatok (`data/seed.json`).
 - **Választott bővítések:** nincs.
