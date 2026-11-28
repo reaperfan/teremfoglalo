@@ -22,7 +22,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+def venv_python() -> Path | None:
+    """A projekt virtuális környezetének Python-értelmezője, ha létezik."""
+    for candidate in (ROOT / "venv" / "Scripts" / "python.exe", ROOT / "venv" / "bin" / "python"):
+        if candidate.exists():
+            return candidate
+    return None
+
+
+def ensure_venv() -> None:
+    """Ha nem a projekt venv-jével indult (pl. ``python3`` Windows alatt), átvált rá."""
+    target = venv_python()
+    if target is None or Path(sys.prefix).resolve() == (ROOT / "venv").resolve():
+        return
+    print(f"[start] Nem a projekt venv-je fut ({sys.executable}) – újraindítás: {target}")
+    sys.exit(subprocess.call([str(target), str(Path(__file__).resolve()), *sys.argv[1:]]))
+
+
 def main() -> int:
+    ensure_venv()
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--backend-port", type=int, default=8000)
